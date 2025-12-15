@@ -1,0 +1,119 @@
+2025-12-15 21:56:56,811 - app - INFO - Starting Flask server...
+2025-12-15 21:57:05,179 - app - INFO - Received request to /summarize/pdf
+2025-12-15 21:57:06,810 - app - INFO - Extracted 506162 characters from PDF
+2025-12-15 21:57:06,826 - app - INFO - Sending request to OpenAI API
+2025-12-15 21:57:12,539 - app - ERROR - Error in get_summary: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+Traceback (most recent call last):
+  File "C:\Users\Prodb\OneDrive\Documents\Ai\backend\app.py", line 31, in get_summary
+    response = client.chat.completions.create(
+        model="gpt-3.5-turbo",
+    ...<4 lines>...
+        max_tokens=300
+    )
+  File "C:\Users\Prodb\OneDrive\Documents\Ai\backend\env\Lib\site-packages\openai\_utils\_utils.py", line 286, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\Prodb\OneDrive\Documents\Ai\backend\env\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1192, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<47 lines>...
+        stream_cls=Stream[ChatCompletionChunk],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Prodb\OneDrive\Documents\Ai\backend\env\Lib\site-packages\openai\_base_client.py", line 1259, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Prodb\OneDrive\Documents\Ai\backend\env\Lib\site-packages\openai\_base_client.py", line 1047, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+2025-12-15 21:57:12,548 - app - ERROR - PDF processing error: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+Traceback (most recent call last):
+  File "C:\Users\Prodb\OneDrive\Documents\Ai\backend\app.py", line 106, in summarize_pdf
+    summary = get_summary(prompt)
+  File "C:\Users\Prodb\OneDrive\Documents\Ai\backend\app.py", line 31, in get_summary
+    response = client.chat.completions.create(
+        model="gpt-3.5-turbo",
+    ...<4 lines>...
+        max_tokens=300
+    )
+  File "C:\Users\Prodb\OneDrive\Documents\Ai\backend\env\Lib\site-packages\openai\_utils\_utils.py", line 286, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\Prodb\OneDrive\Documents\Ai\backend\env\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1192, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<47 lines>...
+        stream_cls=Stream[ChatCompletionChunk],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Prodb\OneDrive\Documents\Ai\backend\env\Lib\site-packages\openai\_base_client.py", line 1259, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Prodb\OneDrive\Documents\Ai\backend\env\Lib\site-packages\openai\_base_client.py", line 1047, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+2025-12-15 22:08:44,856 - app - INFO - Received request to /summarize/text
+2025-12-15 22:08:44,859 - app - INFO - Processing text summary (length: 2177)
+2025-12-15 22:08:44,859 - app - INFO - Sending request to OpenAI API
+2025-12-15 22:08:48,370 - app - ERROR - Error in get_summary: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+Traceback (most recent call last):
+  File "C:\Users\Prodb\OneDrive\Documents\Ai\backend\app.py", line 31, in get_summary
+    response = client.chat.completions.create(
+        model="gpt-3.5-turbo",
+    ...<4 lines>...
+        max_tokens=300
+    )
+  File "C:\Users\Prodb\OneDrive\Documents\Ai\backend\env\Lib\site-packages\openai\_utils\_utils.py", line 286, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\Prodb\OneDrive\Documents\Ai\backend\env\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1192, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<47 lines>...
+        stream_cls=Stream[ChatCompletionChunk],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Prodb\OneDrive\Documents\Ai\backend\env\Lib\site-packages\openai\_base_client.py", line 1259, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Prodb\OneDrive\Documents\Ai\backend\env\Lib\site-packages\openai\_base_client.py", line 1047, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+2025-12-15 22:08:48,384 - app - ERROR - Error in summarize_text: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+Traceback (most recent call last):
+  File "C:\Users\Prodb\OneDrive\Documents\Ai\backend\app.py", line 63, in summarize_text
+    summary = get_summary(prompt)
+  File "C:\Users\Prodb\OneDrive\Documents\Ai\backend\app.py", line 31, in get_summary
+    response = client.chat.completions.create(
+        model="gpt-3.5-turbo",
+    ...<4 lines>...
+        max_tokens=300
+    )
+  File "C:\Users\Prodb\OneDrive\Documents\Ai\backend\env\Lib\site-packages\openai\_utils\_utils.py", line 286, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\Prodb\OneDrive\Documents\Ai\backend\env\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1192, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<47 lines>...
+        stream_cls=Stream[ChatCompletionChunk],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Prodb\OneDrive\Documents\Ai\backend\env\Lib\site-packages\openai\_base_client.py", line 1259, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Prodb\OneDrive\Documents\Ai\backend\env\Lib\site-packages\openai\_base_client.py", line 1047, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
